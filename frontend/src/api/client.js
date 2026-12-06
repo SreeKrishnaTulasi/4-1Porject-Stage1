@@ -1,6 +1,15 @@
 import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+export const isDemoMode = !import.meta.env.VITE_API_BASE_URL;
+
+const demoDashboardSummary = {
+  total_projects: 2,
+  total_scans: 3,
+  total_vulnerabilities: 10,
+  severity_counts: { CRITICAL: 1, HIGH: 2, MEDIUM: 3, LOW: 3, INFO: 1 },
+  scanner_counts: { Semgrep: 4, Trivy: 4, Gitleaks: 1, Checkov: 1 },
+};
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -65,7 +74,10 @@ export const authApi = {
 };
 
 export const dashboardApi = {
-  getSummary: () => apiClient.get('/dashboard/summary').then((r) => r.data),
+  getSummary: () =>
+    isDemoMode
+      ? Promise.resolve(demoDashboardSummary)
+      : apiClient.get('/dashboard/summary').then((r) => r.data),
 };
 
 export const projectsApi = {

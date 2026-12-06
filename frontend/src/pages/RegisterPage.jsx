@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Shield, User, Mail, Lock, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { extractApiError } from '../api/client';
+import { extractApiError, isDemoMode } from '../api/client';
 import { AlertBanner } from '../components/Feedback';
 
 export default function RegisterPage() {
@@ -55,7 +55,7 @@ export default function RegisterPage() {
         password,
       });
       if (result.authenticated) {
-        toast.success('Account created! Welcome to ShieldStack.');
+        toast.success(isDemoMode ? 'Demo session started.' : 'Account created! Welcome to ShieldStack.');
         navigate('/dashboard', { replace: true });
       } else {
         toast.success('Account created! Please sign in.');
@@ -83,7 +83,9 @@ export default function RegisterPage() {
           <div>
             <h2 className="text-lg font-semibold text-white">Register</h2>
             <p className="text-xs text-slate-400 mt-1">
-              Register to add GitHub repositories and run automated security scans.
+              {isDemoMode
+                ? 'Use sample details to open the demo dashboard. No account is created.'
+                : 'Register to add GitHub repositories and run automated security scans.'}
             </p>
           </div>
 
