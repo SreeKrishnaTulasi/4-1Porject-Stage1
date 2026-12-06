@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Shield, Lock, Mail, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { extractApiError, healthApi } from '../api/client';
+import { extractApiError, healthApi, isDemoMode } from '../api/client';
 import { AlertBanner } from '../components/Feedback';
 
 export default function LoginPage() {
@@ -129,12 +129,14 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="pt-2 border-t border-slate-800 text-center text-sm text-slate-400">
-            Don&apos;t have an account?{' '}
-            <Link to="/register" className="text-cyan-400 hover:text-cyan-300 font-medium">
-              Create an account
-            </Link>
-          </div>
+          {!isDemoMode && (
+            <div className="pt-2 border-t border-slate-800 text-center text-sm text-slate-400">
+              Don&apos;t have an account?{' '}
+              <Link to="/register" className="text-cyan-400 hover:text-cyan-300 font-medium">
+                Create an account
+              </Link>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center justify-center gap-2 text-xs text-slate-500">

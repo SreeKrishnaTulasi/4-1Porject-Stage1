@@ -1,11 +1,17 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { authApi, extractApiError } from '../api/client';
+import { authApi, extractApiError, isDemoMode } from '../api/client';
 
 const AuthContext = createContext(null);
+const DEMO_SESSION_KEY = 'shieldstack_demo_session';
+const DEMO_USER = { full_name: 'Demo User', email: 'demo@example.com' };
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => localStorage.getItem('shieldstack_token'));
+  const [demoAuthenticated, setDemoAuthenticated] = useState(
+    () => isDemoMode && sessionStorage.getItem(DEMO_SESSION_KEY) === 'active',
+  );
+  const [token, setToken] = useState(() => isDemoMode ? null : localStorage.getItem('shieldstack_token'));
   const [user, setUser] = useState(() => {
+    if (isDemoMode) return null;
     try {
       const saved = localStorage.getItem('shieldstack_user');
       return saved ? JSON.parse(saved) : null;
@@ -13,7 +19,7 @@ export function AuthProvider({ children }) {
       return null;
     }
   });
-  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem('shieldstack_token')));
+  const [loading, setLoading] = useState(() => Boolean(token));
 
   const clearSession = useCallback(() => {
     localStorage.removeItem('shieldstack_token');
@@ -84,6 +90,11 @@ export function AuthProvider({ children }) {
   };
 
   const register = async (payload) => {
+    if (isDemoMode) {
+      sessionStorage.setItem(DEMO_SESSION_KEY, 'active');
+      setDemoAuthenticated(true);
+      return { authenticated: true, user: DEMO_USER };
+    }
     const data = await authApi.register(payload);
     if (data.access_token) {
       const userData = data.user || {
@@ -97,16 +108,21 @@ export function AuthProvider({ children }) {
   };
 
   const logout = useCallback(() => {
+    if (demoAuthenticated) {
+      sessionStorage.removeItem(DEMO_SESSION_KEY);
+      setDemoAuthenticated(false);
+      return;
+    }
     clearSession();
-  }, [clearSession]);
+  }, [clearSession, demoAuthenticated]);
 
   return (
     <AuthContext.Provider
       value={{
         token,
-        user,
+        user: demoAuthenticated ? DEMO_USER : user,
         loading,
-        isAuthenticated: Boolean(token && user),
+        isAuthenticated: demoAuthenticated || Boolean(token && user),
         login,
         register,
         logout,
