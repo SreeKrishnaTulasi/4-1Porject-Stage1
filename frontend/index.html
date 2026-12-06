@@ -1,74 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ShieldStack — Security &amp; Reliability Platform</title>
-
-    <!-- LIGHT / DARK: colors -->
-    <style>
-      /* light mode (default) */
-      :root {
-        --color-slate-50:#120b30; --color-slate-100:#1b1340; --color-slate-200:#2a2060;
-        --color-slate-300:#3f3377; --color-slate-400:#5b4d96; --color-slate-500:#7b6bb8;
-        --color-slate-600:#b3a6e6; --color-slate-700:#cfc6f3; --color-slate-800:#e4defa;
-        --color-slate-900:#ffffff; --color-slate-950:#f4f1ff;
-        --color-cyan-50:#5a0532; --color-cyan-100:#7a0743; --color-cyan-200:#a30a58;
-        --color-cyan-300:#c40f6e; --color-cyan-400:#e0197f; --color-cyan-500:#ff2d8f;
-        --color-cyan-600:#d6197a; --color-cyan-700:#b01062; --color-cyan-800:#ffd3e8;
-        --color-cyan-900:#ffe3f0; --color-cyan-950:#fff0f7;
-        --color-emerald-200:#065f46; --color-emerald-300:#047857; --color-emerald-400:#059669; --color-emerald-950:#d1fae5;
-        --color-amber-300:#b45309; --color-amber-400:#d97706;
-        --color-rose-200:#9f1239; --color-rose-300:#be123c; --color-rose-400:#e11d48; --color-rose-950:#ffe4e6;
-        --color-sky-300:#0369a1; --color-sky-400:#0284c7; --color-indigo-300:#4338ca; --color-orange-400:#ea580c;
-      }
-      :root:not(.dark) .text-white { color: var(--color-slate-100); }
-      :root:not(.dark) .bg-cyan-500.text-white, :root:not(.dark) .bg-rose-500.text-white { color:#fff; }
-
-      /* dark mode (your original look) */
-      .dark {
-        --color-slate-50:#f8fafc; --color-slate-100:#f1f5f9; --color-slate-200:#e2e8f0;
-        --color-slate-300:#cbd5e1; --color-slate-400:#94a3b8; --color-slate-500:#64748b;
-        --color-slate-600:#475569; --color-slate-700:#334155; --color-slate-800:#1e293b;
-        --color-slate-900:#0f172a; --color-slate-950:#020617;
-        --color-cyan-50:#ecfeff; --color-cyan-100:#cffafe; --color-cyan-200:#a5f3fc;
-        --color-cyan-300:#67e8f9; --color-cyan-400:#22d3ee; --color-cyan-500:#06b6d4;
-        --color-cyan-600:#0891b2; --color-cyan-700:#0e7490; --color-cyan-800:#155e75;
-        --color-cyan-900:#164e63; --color-cyan-950:#083344;
-        --color-emerald-200:#a7f3d0; --color-emerald-300:#6ee7b7; --color-emerald-400:#34d399; --color-emerald-950:#022c22;
-        --color-amber-300:#fcd34d; --color-amber-400:#fbbf24;
-        --color-rose-200:#fecdd3; --color-rose-300:#fda4af; --color-rose-400:#fb7185; --color-rose-950:#4c0519;
-        --color-sky-300:#7dd3fc; --color-sky-400:#38bdf8; --color-indigo-300:#a5b4fc; --color-orange-400:#fb923c;
-      }
-      body { background-color: var(--color-slate-950) !important; color: var(--color-slate-100) !important; }
-    </style>
-
-    <!-- LIGHT / DARK: apply saved choice before the page paints -->
-    <script>
-      try {
-        if (localStorage.getItem('shieldstack_theme') === 'dark') document.documentElement.classList.add('dark');
-      } catch (e) {}
-    </script>
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-
-    <!-- LIGHT / DARK: toggle button -->
-    <button id="theme-toggle" type="button" aria-label="Toggle light and dark mode"
-      style="position:fixed;bottom:20px;right:20px;z-index:9999;padding:10px 18px;border-radius:999px;border:1px solid #ff2d8f;background:#ff2d8f;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">
-    </button>
-    <script>
-      (function () {
-        var root = document.documentElement, btn = document.getElementById('theme-toggle');
-        function label() { btn.textContent = root.classList.contains('dark') ? '☀ Light' : '🌙 Dark'; }
-        btn.addEventListener('click', function () {
-          root.classList.toggle('dark');
-          try { localStorage.setItem('shieldstack_theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
-          label();
-        });
-        label();
-      })();
-    </script>
   </body>
 </html>
